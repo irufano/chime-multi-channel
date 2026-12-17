@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Riset multi-channel Chime</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <!-- amazon-chime-sdk-js memakai `global` milik Node. Harus ada sebelum app.ts dimuat. -->
+    <script>
+      globalThis.global = globalThis;
+    </script>
+  </head>
+  <body>
+    <main>
+      <p class="product">Riset multi-channel Chime</p>
+      <p id="error" role="alert"></p>
+
+      <form id="join">
+        <h1 id="join-title">Buat meeting</h1>
+        <p class="lead">
+          Suara setiap peserta direkam terpisah, jadi transkrip langsung tahu siapa yang bicara.
+        </p>
+
+        <div class="field">
+          <label for="name">Nama Anda</label>
+          <input id="name" required maxlength="50" autocomplete="off" aria-describedby="name-hint" />
+          <p id="name-hint" class="hint">Gabung lagi dengan nama yang sama untuk tetap di jalur suara yang sama.</p>
+        </div>
+
+        <fieldset class="field">
+          <legend>Sumber suara</legend>
+          <div class="choices">
+            <label><input type="radio" name="source" value="mic" checked /> Mikrofon</label>
+            <label><input type="radio" name="source" value="file" /> File audio</label>
+          </div>
+          <div id="file-field" hidden>
+            <input id="file" type="file" accept="audio/*" aria-label="Pilih file audio" />
+            <p class="hint">File menggantikan mikrofon. Cocok untuk mencoba beberapa peserta sendirian.</p>
+          </div>
+        </fieldset>
+
+        <button id="join-button" class="primary">Buat meeting</button>
+        <p id="join-note" class="hint">
+          Rekaman tidak langsung berjalan. Setelah dimulai, audio diproses dan ditranskrip oleh AWS.
+        </p>
+      </form>
+
+      <section id="room" hidden>
+        <header class="session">
+          <div>
+            <h1 id="status" tabindex="-1"></h1>
+            <p id="status-detail" class="lead"></p>
+          </div>
+          <time id="timer" aria-label="Lama rekaman" hidden></time>
+        </header>
+
+        <div id="live">
+          <ul id="lanes" class="lanes" aria-label="Peserta"></ul>
+          <div id="invite">
+            <label for="link">Undang peserta lain</label>
+            <div class="copy">
+              <input id="link" readonly />
+              <button id="copy-link" type="button">Salin link</button>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="mute" type="button">Matikan mic</button>
+            <button id="play" type="button" hidden>Putar file</button>
+            <span class="spacer"></span>
+            <button id="end" type="button">Akhiri meeting</button>
+            <button id="record" type="button" class="record">Mulai rekam</button>
+          </div>
+        </div>
+
+        <div id="retry" hidden>
+          <label for="retry-command">
+            Audio masih tersimpan 24 jam sejak direkam. Jalankan perintah ini di folder project:
+          </label>
+          <div class="copy">
+            <input id="retry-command" readonly />
+            <button id="copy-retry" type="button">Salin perintah</button>
+          </div>
+        </div>
+
+        <div id="result" hidden>
+          <p id="without-audio" class="notice" hidden></p>
+          <ul id="timeline" class="lanes" aria-label="Waktu bicara tiap peserta"></ul>
+          <div class="heading">
+            <h2>Transkrip</h2>
+            <button id="copy-transcript" type="button">Salin transkrip</button>
+          </div>
+          <ol id="transcript"></ol>
+          <p id="no-speech" class="notice" hidden>Tidak ada ucapan yang terdeteksi di rekaman ini.</p>
+        </div>
+
+        <a id="new-meeting" class="button" href="/" hidden>Buat meeting baru</a>
+      </section>
+
+      <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-detail">
+        <form method="dialog">
+          <h2 id="confirm-title">Akhiri untuk semua peserta?</h2>
+          <p id="confirm-detail"></p>
+          <div class="actions">
+            <button value="cancel">Kembali</button>
+            <button value="end" class="primary">Akhiri meeting</button>
+          </div>
+        </form>
+      </dialog>
+
+      <p id="announce" class="visually-hidden" role="status"></p>
+      <audio id="audio"></audio>
+    </main>
+    <script type="module" src="./app.ts"></script>
+  </body>
+</html>
