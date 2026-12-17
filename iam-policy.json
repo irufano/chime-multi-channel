@@ -1,0 +1,55 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ChimeMeetingAndRecording",
+      "Effect": "Allow",
+      "Action": [
+        "chime:CreateMeeting",
+        "chime:GetMeeting",
+        "chime:DeleteMeeting",
+        "chime:CreateAttendee",
+        "chime:GetAttendee",
+        "chime:CreateMediaStreamPipeline",
+        "chime:CreateMediaPipelineKinesisVideoStreamPool",
+        "chime:GetMediaPipelineKinesisVideoStreamPool"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ReadRecordedAudio",
+      "Effect": "Allow",
+      "Action": [
+        "kinesisvideo:ListStreams",
+        "kinesisvideo:GetDataEndpoint",
+        "kinesisvideo:ListFragments",
+        "kinesisvideo:GetMediaForFragmentList"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "Transcribe",
+      "Effect": "Allow",
+      "Action": ["transcribe:StartTranscriptionJob", "transcribe:GetTranscriptionJob"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "TemporaryBucket",
+      "Effect": "Allow",
+      "Action": ["s3:CreateBucket", "s3:ListBucket", "s3:PutLifecycleConfiguration"],
+      "Resource": "arn:aws:s3:::NAMA-BUCKET"
+    },
+    {
+      "Sid": "TemporaryObjects",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject", "s3:GetObject", "s3:DeleteObject"],
+      "Resource": "arn:aws:s3:::NAMA-BUCKET/*"
+    },
+    {
+      "Sid": "SetupServiceLinkedRole",
+      "Effect": "Allow",
+      "Action": ["iam:GetRole", "iam:CreateServiceLinkedRole"],
+      "Resource": "arn:aws:iam::*:role/aws-service-role/mediapipelines.chime.amazonaws.com/*"
+    }
+  ]
+}
