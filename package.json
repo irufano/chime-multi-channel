@@ -1,0 +1,27 @@
+{
+  "name": "chime-multichannel-research",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "bun scripts/setup.ts",
+    "dev": "bun --hot src/server.ts",
+    "process": "bun scripts/process.ts",
+    "cleanup": "bun scripts/cleanup.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aws-sdk/client-chime-sdk-media-pipelines": "^3.1191.0",
+    "@aws-sdk/client-chime-sdk-meetings": "^3.1191.0",
+    "@aws-sdk/client-iam": "^3.1191.0",
+    "@aws-sdk/client-kinesis-video": "^3.1191.0",
+    "@aws-sdk/client-kinesis-video-archived-media": "^3.1191.0",
+    "@aws-sdk/client-s3": "^3.1191.0",
+    "@aws-sdk/client-transcribe": "^3.1191.0",
+    "amazon-chime-sdk-js": "^3.33.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  }
+}
